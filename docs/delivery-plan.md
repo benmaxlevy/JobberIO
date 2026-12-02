@@ -14,7 +14,7 @@ The simulated end-to-end workflow marks the feature-complete MVP. Routine sendin
 
 Track work as GitHub issues and link dependencies directly between tickets. Use descriptive titles such as “Import applications from Gmail.”
 
-Keep all layers of the feature in one branch and one PR. Create one branch per ticket from `main`, using a name such as `123-gmail-sync`. Target `main` in the pull request and include `Closes #123` to link the ticket. Start dependent work from `main` once the prerequisite code is merged.
+Keep all layers of the feature in one branch and one PR. Create one branch per ticket from `master`, using a name such as `123-gmail-sync`. Target `master` in the pull request and include `Closes #123` to link the ticket. Start dependent work from `master` once the prerequisite code is merged.
 
 Every published issue includes the objective, in-scope behavior, relevant product requirement IDs, dependencies, acceptance checklist, verification method, and any unresolved decision. Spikes close with recorded findings and a decision, including a negative result where appropriate. Implementation issues close only when their behavior and necessary tests are delivered.
 

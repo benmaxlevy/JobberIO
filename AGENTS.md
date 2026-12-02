@@ -10,7 +10,7 @@
 ## Repository and delivery
 
 - Keep the React frontend in `apps/web` and the NestJS API in `apps/backend`. They build and run independently inside one TypeScript monorepo. The worker has its own entry point and shares the backend codebase. Share API contracts through a workspace package.
-- Track work in GitHub issues. Create one branch per ticket from `main` and one PR targeting `main`. Link the PR to the ticket with `Closes #<number>`.
+- Track work in GitHub issues. Create one branch per ticket from `master` and one PR targeting `master`. Link the PR to the ticket with `Closes #<number>`.
 - Deliver each feature as a vertical slice. Put its React UI, NestJS API, migrations, background work, and verification in the same ticket and branch. Add schema and provider support where the feature first needs it. Validation and shared infrastructure tickets need their own verifiable outcome.
 - When implementing a ticket, the lead picks the ticket and prepares its branch, then delegates frontend and backend work to separate orchestrators when both tracks warrant it. Each active orchestrator delegates implementation to at least one fast, low-cost subagent and reviews the result. The lead owns the shared contract, integration, and final verification. Follow the [ticket implementation workflow](skills/jobberio-tickets/SKILL.md#implement-a-ticket) for agent roles and feedback.
 - Orchestrators may make local commits as they see fit for their reviewed changes. The lead pushes the ticket branch once, after the complete slice is integrated and verified.
