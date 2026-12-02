@@ -55,7 +55,7 @@ Automatic job applications, job recommendations, LinkedIn scraping or messaging 
 
 Authenticate through Google OAuth with validated state and a single-account allowlist. Request only the permissions needed for identity, relevant Gmail reads, and approved sends. Encrypt refresh tokens at rest, keep provider secrets in the backend, and expose configured/healthy status rather than secret values.
 
-Setup includes provider credentials; inference endpoint and task models; personal profile, résumé, and experiences; default templates; Gmail application label and initial date; usage ceilings; and follow-up preferences. Health checks must distinguish unavailable, misconfigured, and usage-blocked providers. A failed integration must not block unrelated manual work.
+Set provider API keys, inference endpoint and task models, and provider execution and usage limits through backend deployment environment variables. In-app onboarding covers Google account authorization, profile setup, and Gmail import. The app shows read-only provider health and manual recovery paths. Exa spending, budgets, and usage totals are internal. Health checks must distinguish unavailable, misconfigured, and usage-blocked providers. A failed integration must not block unrelated manual work.
 
 ### F-02 Gmail ingestion
 
@@ -163,6 +163,7 @@ These are evaluation targets, not validated performance claims. Also track corre
 | Exa/Hunter allowances and costs | Open | Verify account-specific limits before enabling automated paid requests |
 | Paid spending ceiling | Proposed | $0 by default; explicit configuration required to permit paid usage; do not inherit the illustrative $10 Exa budget |
 | Gmail application ingestion | Confirmed | One configurable Gmail label, defaulting to `Apps` |
+| Provider configuration | Confirmed | Configure API keys, inference endpoint and models, and provider limits through backend deployment environment variables. The app exposes read-only health. |
 | Discovery trigger | Confirmed | Automatic after a confident application match and context processing. Ambiguity pauses for review |
 | Follow-up limit | Confirmed | One suggestion per unanswered thread, after five business days by default |
 | Reapplication matching window | Open | Choose a conservative policy using real confirmation examples |

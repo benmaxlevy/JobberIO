@@ -176,7 +176,7 @@ Persisted asynchronous commands return `202 Accepted` with an operation ID and s
 
 Enforce authentication, account ownership, input validation, and session/CSRF protections on every protected command. SSE uses the same authenticated session, emits resource IDs and change types rather than private bodies, and triggers authoritative refetches. REST writes must also update the visible state when SSE is disconnected.
 
-Provider settings are write-only for credentials. The frontend may receive configured status, usage, model settings, and sanitized errors. It must not receive raw provider payloads containing secrets.
+Configure provider API keys, inference endpoint and task models, and provider execution and usage limits through backend deployment environment variables. The frontend can read provider health, sanitized diagnostics, and supported usage metrics. Exa usage totals and spending data stay internal. Google account authorization and Gmail import settings remain in the app.
 
 ## 9. Deployment, security, and operations
 

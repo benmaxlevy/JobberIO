@@ -81,7 +81,7 @@ Dependencies: none; use proposed tooling only with its status documented. Requir
 
 Dependencies: PLAT-01. Requirements: architecture section 9.
 
-- Provide development/production configuration, backend shared image, migration job, service health checks, persistent storage, and optional Ollama profile.
+- Provide development/production configuration, backend shared image, migration job, service health checks, persistent storage, and optional Ollama profile. Pass provider configuration to the API and worker through backend deployment environment variables.
 - Keep PostgreSQL and Redis private in production; document external inference and HTTPS routing.
 - Verify clean startup, migration ordering, health/readiness distinction, and persistence across restarts.
 
@@ -90,8 +90,8 @@ Dependencies: PLAT-01. Requirements: architecture section 9.
 Dependencies: VAL-01, PLAT-02. Requirements: F-01, G-01, G-09.
 
 - Implement OAuth state checking, allowlist enforcement, protected routes, secure sessions, logout, and CSRF protections.
-- Encrypt refresh tokens and any persisted provider secrets; expose only sanitized configuration status.
-- Deliver the React sign-in, protected shell, and logout alongside the NestJS session API and account/credential migrations. Verify wrong-account rejection and secret redaction. Add provider controls in the slices that use them.
+- Encrypt Google refresh tokens and expose sanitized connection status. Load provider API keys through backend deployment environment variables.
+- Deliver the React sign-in, protected shell, and logout alongside the NestJS session API and account/credential migrations. Verify wrong-account rejection and secret redaction. Add read-only provider health in the slices that use each integration.
 
 ### PLAT-05 Implement durable operations and transactional outbox
 
@@ -118,7 +118,7 @@ Dependencies: VAL-01, VAL-04, APP-01, PLAT-05. Requirements: F-01–F-03, F-10, 
 
 - Ship React label and schedule settings, Sync now, progress and recovery states, and imported applications in the tracker. Include the NestJS API, migrations, and sync worker.
 - Scope initial, scheduled, manual, and recovery sync to one configurable Gmail label, defaulting to `Apps`. Handle late labeling, label changes or deletion, duplicate history, and bounded recovery. Persist eligible messages and downstream work before advancing the checkpoint.
-- Ship Ollama endpoint/model settings and health status with the shared client and validated classification/extraction task. Record prompt/schema versions, bound inference concurrency, timeouts and retries, and treat source text as untrusted. Keep known-thread correspondence separate.
+- Configure the Ollama endpoint, optional API key, models, and execution limits through backend deployment environment variables. Ship read-only health with the shared client and validated classification/extraction task. Record prompt/schema versions, bound inference concurrency, timeouts and retries, and treat source text as untrusted. Keep known-thread correspondence separate.
 - Match conservatively, preserve source-attributed changes, and ship a review UI and API for ambiguous matches and failed extractions. Resume the affected work after correction without duplicating applications. Verify replay, interruption, conflicting evidence, and that off-label bodies are never fetched for application processing.
 
 ### APP-05 Resolve companies and contextualize roles
@@ -126,7 +126,7 @@ Dependencies: VAL-01, VAL-04, APP-01, PLAT-05. Requirements: F-01–F-03, F-10, 
 Dependencies: VAL-02, APP-02. Requirements: F-04.
 
 - Show role context and its evidence in React, with a manual description editor and a refresh action. Ship the API, persistence, and contextualization worker together.
-- Add Exa setup/health and shared provider request accounting. Reserve usage before transport, account for retries and uncertain consumption, and disable paid usage by default. Verify concurrent reservations and exhausted budgets.
+- Configure Exa through backend deployment environment variables and expose read-only health. Keep Exa spend, budgets, and usage totals internal. Reserve usage before transport, account for retries and uncertain consumption, and disable paid usage by default. Verify concurrent reservations and exhausted budgets.
 - Reuse companies, resolve and validate official domains with evidence, and retrieve bounded job context through Exa or safe URL retrieval.
 - Validate posting identity, retain unknowns, support manual descriptions, and continue with incomplete context where valid.
 - Test wrong-role results, SSRF/redirect rejection, stale results after a user edit, and resumable context failures.
@@ -149,7 +149,7 @@ Dependencies: APP-05. Requirements: F-05, F-10, G-02, G-08, G-10.
 
 Dependencies: VAL-03, DISC-01. Requirements: F-06, G-03.
 
-- Extend the contact UI and API with Hunter setup/health, lookup progress, address selection, and manual entry. Queue enrichment durably on selection and apply the shared provider budget.
+- Configure Hunter through backend deployment environment variables. Show read-only health, lookup progress, address selection, and manual entry in the contact UI. Queue enrichment durably on selection and apply the shared provider budget.
 - Reuse valid cached addresses, then call Hunter only for selected contacts with supported identity evidence.
 - Preserve multiple emails and provenance; implement quota/no-result/manual entry, risky review, and invalid-address blocking.
 - Verify independent per-contact progress, duplicate selection, prior enrichment outcomes, and rate-limited retry behavior.
