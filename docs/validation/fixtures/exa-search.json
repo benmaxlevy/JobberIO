@@ -1,0 +1,24 @@
+{
+  "examplesAreSynthetic": true,
+  "searchSuccess": {
+    "requestId": "fixture-success",
+    "resolvedSearchType": "auto",
+    "costDollars": { "total": 0.007 },
+    "results": [
+      {
+        "url": "https://company.example/team/recruiter",
+        "title": "Recruiting team",
+        "highlights": ["The recruiting team hires for software engineering roles."]
+      },
+      {
+        "url": "https://company.example/team/recruiter?ref=careers",
+        "title": "Recruiting team"
+      }
+    ]
+  },
+  "searchNoResults": { "requestId": "fixture-empty", "results": [] },
+  "searchRateLimited": {
+    "requestId": "fixture-limited",
+    "error": "Rate limit exceeded"
+  }
+}
