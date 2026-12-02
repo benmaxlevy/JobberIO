@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "valid",
+    "evidence": "live_sanitized",
+    "status": 200,
+    "headers": { "x-credits-used": "1", "x-credits-unit": "credit" },
+    "body": { "data": { "email": "contact@example.com", "domain": "example.com", "score": 98, "accept_all": false, "verification": { "status": "valid", "date": "2026-01-01" }, "provenance": "inferred" } },
+    "expectedAction": "offer_address_for_selection"
+  },
+  {
+    "scenario": "accept_all",
+    "evidence": "live_sanitized",
+    "status": 200,
+    "headers": { "x-credits-used": "1", "x-credits-unit": "credit" },
+    "body": { "data": { "email": "contact@example.org", "domain": "example.org", "score": 83, "accept_all": true, "verification": { "status": "accept_all", "date": "2026-01-01" }, "provenance": "found" } },
+    "expectedAction": "require_address_review"
+  },
+  {
+    "scenario": "no_result",
+    "evidence": "live_sanitized",
+    "status": 404,
+    "headers": { "x-credits-used": "0", "x-credits-unit": "credit" },
+    "body": { "errors": [{ "id": "not_found", "code": 404 }] },
+    "expectedAction": "offer_manual_entry"
+  },
+  {
+    "scenario": "quota_exhausted",
+    "evidence": "simulated",
+    "status": 429,
+    "headers": {},
+    "body": { "errors": [{ "code": 429 }] },
+    "expectedAction": "block_automatic_lookup_and_offer_manual_entry"
+  },
+  {
+    "scenario": "rate_limited",
+    "evidence": "simulated",
+    "status": 403,
+    "headers": { "retry-after": "60" },
+    "body": { "errors": [{ "code": 403 }] },
+    "expectedAction": "defer_lookup_and_respect_retry_after"
+  },
+  {
+    "scenario": "invalid_credentials",
+    "evidence": "simulated",
+    "status": 401,
+    "headers": {},
+    "body": { "errors": [{ "code": 401 }] },
+    "expectedAction": "disable_automatic_lookup_until_reconfigured"
+  }
+]
